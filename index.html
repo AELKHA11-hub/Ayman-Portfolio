@@ -1,143 +1,393 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio of Ayman El Khalifi - IT Systems & Network Administrator">
-  <title>Ayman El Khalifi - IT Portfolio</title>
-  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-  <style>
-    .logo-bar img {
-      height: 40px;
-      margin: 0 10px;
-    }
-    .exp-logo {
-      height: 30px;
-      vertical-align: middle;
-      margin-right: 10px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayman El Khalifi — Ingénieur Systèmes & Infrastructure</title>
+<meta name="description" content="Portfolio d'Ayman El Khalifi — ingénieur systèmes et infrastructure, Casablanca. Infrastructure, cloud Azure, IAM, ITSM, continuité d'activité et sécurité.">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#14213d; --muted:#5b6478; --line:#e3e7ef;
+    --accent:#1f6feb; --accent-soft:#e8f0fe;
+    --done:#1a7f37; --done-bg:#e6f4ea; --wip:#9a6700; --wip-bg:#fff4d6; --plan:#6e40c9; --plan-bg:#efe9fb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+  .brand{font-weight:700;color:var(--ink)}
+  .links{display:flex;gap:18px;font-size:14px}
+  .links a{color:var(--muted)}
+  .lang{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink)}
+  @media(max-width:720px){.links{display:none}}
+
+  /* hero */
+  header{background:linear-gradient(135deg,#14213d 0%,#1f3a6e 100%);color:#fff;padding:72px 0 64px}
+  header h1{font-size:clamp(30px,5vw,44px);line-height:1.15;margin-bottom:10px}
+  header .role{font-size:clamp(17px,2.4vw,21px);color:#c9d6f2;margin-bottom:18px}
+  header p.lead{max-width:680px;color:#e3e9f7;margin-bottom:26px}
+  .cta{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;padding:10px 18px;border-radius:8px;font-weight:600;font-size:15px}
+  .btn.primary{background:#fff;color:#14213d}
+  .btn.ghost{border:1px solid rgba(255,255,255,.45);color:#fff}
+  .btn:hover{text-decoration:none;opacity:.9}
+  .meta{margin-top:22px;font-size:14px;color:#c9d6f2}
+
+  section{padding:56px 0}
+  h2{font-size:26px;margin-bottom:6px}
+  .sub{color:var(--muted);margin-bottom:28px}
+
+  /* skills */
+  .grid{display:grid;gap:16px}
+  .g3{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+  .card h3{font-size:16px;margin-bottom:10px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{background:var(--accent-soft);color:#1a4fa0;border-radius:6px;padding:3px 9px;font-size:13px}
+
+  /* projects */
+  .proj{display:flex;flex-direction:column}
+  .proj .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}
+  .proj h3{margin:0}
+  .ctx{font-size:13px;color:var(--muted);margin-bottom:10px}
+  .proj p{font-size:15px;margin-bottom:14px;flex:1}
+  .badge{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .b-done{background:var(--done-bg);color:var(--done)}
+  .b-wip{background:var(--wip-bg);color:var(--wip)}
+  .b-plan{background:var(--plan-bg);color:var(--plan)}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+
+  /* timeline */
+  .tl{position:relative;padding-left:26px}
+  .tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .job{position:relative;margin-bottom:22px}
+  .job::before{content:"";position:absolute;left:-25px;top:24px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--accent)}
+  .job .head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-bottom:4px}
+  .job h3{font-size:17px}
+  .when{font-size:14px;color:var(--muted)}
+  .job .co{color:var(--accent);font-weight:600;font-size:15px;margin-bottom:10px}
+  .job ul{padding-left:18px}
+  .job li{margin-bottom:6px;font-size:15px}
+
+  /* certs */
+  .certs li{list-style:none;padding:9px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;font-size:15px}
+  .certs li:last-child{border-bottom:0}
+  .certs .st{font-size:13px;color:var(--muted);white-space:nowrap}
+
+  footer{background:#14213d;color:#c9d6f2;padding:40px 0;text-align:center}
+  footer h2{color:#fff}
+  footer .cta{justify-content:center;margin:18px 0}
+  footer small{color:#8fa1c7}
+
+  /* language switch */
+  body.en [lang="fr"]{display:none!important}
+  body:not(.en) [lang="en"]{display:none!important}
+</style>
 </head>
-<body class="bg-gray-100 text-gray-800">
-  <header class="bg-gradient-to-r from-blue-800 via-indigo-900 to-gray-900 text-white py-10 text-center shadow-lg">
-    <h1 class="text-4xl font-extrabold">Ayman El Khalifi</h1>
-    <p class="text-xl mt-2">Systems & Network Administrator | Cybersecurity | IT Project Lead</p>
-    <p class="mt-2">📍 Casablanca | 📧 <a href="mailto:aymanelkhalifi.lp@gmail.com" class="underline">aymanelkhalifi.lp@gmail.com</a> | ☎️ +212 645 168 470</p>
-    <a href="https://www.linkedin.com/in/ayman-elkhalifi" target="_blank" class="text-blue-300 hover:underline">LinkedIn Profile</a>
-  </header>
+<body>
 
-  <div class="bg-white py-4 px-6 flex justify-center items-center logo-bar">
-  <img src="https://tse3.mm.bing.net/th/id/OIP.JlkyBm2mALuyDN2vzh1mbAHaHe?rs=1&pid=ImgDetMain&o=7&rm=3">
-  <img src="https://tse2.mm.bing.net/th/id/OIP.vaI5mdOwfF8e50rGYjsdKgHaE6?rs=1&pid=ImgDetMain&o=7&rm=3">
-  <img src="https://tse4.mm.bing.net/th/id/OIP.OsLrXMNv1YXtBVU9SCz7JAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3">
-  <img src="https://th.bing.com/th/id/R.5923e50d0f8cc3172cae5ab020742ed2?rik=alcC8u7j%2bh5tqQ&pid=ImgRaw&r=0">
-    <img src="https://tse3.mm.bing.net/th/id/OIP.9foleV-Im80C3pjdpBIGFgHaEK?rs=1&pid=ImgDetMain&o=7&rm=3">
-     <img src="https://tse2.mm.bing.net/th/id/OIP.lN46tHPEloadwNXZc1wSXQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3">
-     <img src="">
-  <img src="https://th.bing.com/th/id/R.46b0bb509ccb09a91542b76ed96aef47?rik=8w5o1o7Sv84EMg&riu=http%3a%2f%2f1000logos.net%2fwp-content%2fuploads%2f2017%2f07%2fDell-Logo.png&ehk=z1geQtmOd3VwHAuCMFFdK3A7XItYaALS96JmU5yea3E%3d&risl=&pid=ImgRaw&r=0">
-</div>
+<nav>
+  <div class="wrap">
+    <span class="brand">Ayman El Khalifi</span>
+    <div class="links">
+      <a href="#profil"><span lang="fr">Profil</span><span lang="en">About</span></a>
+      <a href="#competences"><span lang="fr">Compétences</span><span lang="en">Skills</span></a>
+      <a href="#projets"><span lang="fr">Projets</span><span lang="en">Projects</span></a>
+      <a href="#parcours"><span lang="fr">Parcours</span><span lang="en">Experience</span></a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="lang" id="langBtn" aria-label="Switch language">EN</button>
+  </div>
+</nav>
 
-  <main class="max-w-6xl mx-auto p-6">
-    <section class="mb-12">
-      <h2 class="text-3xl font-bold text-blue-800 border-b-4 border-blue-200 pb-2 mb-4">Professional Experience</h2>
-      <div class="bg-white p-6 rounded shadow space-y-4">
-  <div>
-    <img src="https://media.licdn.com/dms/image/v2/C4E0BAQEUoSFLbYkX4Q/company-logo_200_200/company-logo_200_200/0/1630603216373/virgin_megastore_morocco_logo?e=2147483647&v=beta&t=QJYlQfNVz9DThZFMU-avknwek7qmoZbshT4ORuls5V4" alt="Virgin Megastore" class="exp-logo inline">
-    <strong>Junior IT Consultant – Virgin Megastore (May 2022 – Jan 2024)</strong>
-    <p class="mt-2 text-sm">
-      During my time at Virgin Megastore, I was responsible for administering Windows Server services including Active Directory, Azure AD, GPO, DNS, and DHCP. I managed a virtualized environment using VMware vSphere with RAID setup, backups, and snapshot strategies. I oversaw the configuration of Fortinet firewalls and HP network equipment to ensure system stability and security. I provided level 1/2 user support via GLPI and documented resolution workflows. I also maintained and integrated enterprise solutions such as Microsoft Dynamics 365 FO, SAGE HR/GC, and Microsoft POS, contributing to the reliability and optimization of the datacenter.
-    </p>
+<header>
+  <div class="wrap">
+    <h1>Ayman El Khalifi</h1>
+    <div class="role">
+      <span lang="fr">Ingénieur Systèmes & Infrastructure · Responsable IT</span>
+      <span lang="en">Systems & Infrastructure Engineer · IT Manager</span>
+    </div>
+    <p class="lead" lang="fr">Plus de 4 ans d'expérience dans l'infrastructure, la gestion des identités et des accès, le cloud Azure et la conduite de projets IT, du cadrage jusqu'à la mise en production. J'interviens sur le run comme sur le build, avec une attention particulière à la continuité d'activité et à la sécurité.</p>
+    <p class="lead" lang="en">4+ years of experience in infrastructure, identity and access management, Azure cloud and IT project delivery, from scoping to production. I work on both run and build, with a strong focus on business continuity and security.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projets"><span lang="fr">Voir mes projets</span><span lang="en">See my projects</span></a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/ayman-elkhalifi" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="mailto:aymanelkhalifi@outlook.com">Email</a>
+    </div>
+    <div class="meta">📍 Casablanca, <span lang="fr">Maroc</span><span lang="en">Morocco</span> · <span lang="fr">Français · Anglais</span><span lang="en">French · English</span></div>
   </div>
-  <div>
-    <img src="https://tse4.mm.bing.net/th/id/OIP.X2SF79HSow_oDPiwh8_hUQHaE8?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Decathlon" class="exp-logo inline">
-    <strong>IT Responsable – Decathlon Maroc (Jan 2024 – Present)</strong>
-    <p class="mt-2 text-sm">
-      At Decathlon Maroc, I oversee the entire IT perimeter across infrastructure, operations, security, and user support for a multi-site environment including stores, warehouses, and offices. I manage server environments (Hyper-V, Dell iDRAC, PXE boot), monitoring tools (SolarWinds, Splunk), and network security through SD-WAN (Meraki) and Zscaler. I deploy and secure endpoints using Workspace ONE, handle IAM policies with AD and MFA integration, and act as the national reference for ERPLY UV POS systems. My responsibilities include leading site openings/closures, coordinating IT equipment setup, managing service providers, and ensuring IT service continuity and audit compliance.
-    </p>
+</header>
+
+<!-- PROFIL -->
+<section id="profil">
+  <div class="wrap">
+    <h2><span lang="fr">Profil</span><span lang="en">About</span></h2>
+    <div class="card">
+      <p lang="fr">Aujourd'hui Responsable IT & Infrastructure dans un groupe de courtage en assurance, je pilote la transformation de l'infrastructure : audit, feuille de route, plan de reprise d'activité, ITSM, sécurité des postes et gestion des prestataires. Auparavant, j'ai été Responsable Informatique et product owner de la solution d'encaissement sur le périmètre Maroc et Afrique chez Decathlon, puis consultant IT chez Virgin Megastore, où j'ai travaillé sur Azure, Entra ID, Active Directory et Dynamics 365. Titulaire d'un Master en cybersécurité, je prépare un MBA en gestion de projet.</p>
+      <p lang="en">Currently IT & Infrastructure Manager at an insurance brokerage group, I lead the infrastructure transformation: audit, roadmap, disaster recovery, ITSM, endpoint security and vendor management. Previously, I was IT Manager and product owner of the point-of-sale solution for Morocco and Africa at Decathlon, and IT consultant at Virgin Megastore, working on Azure, Entra ID, Active Directory and Dynamics 365. I hold a Master's degree in cybersecurity and am currently pursuing an MBA in project management.</p>
+    </div>
   </div>
-</div>
-        
+</section>
+
+<!-- COMPETENCES -->
+<section id="competences" style="padding-top:0">
+  <div class="wrap">
+    <h2><span lang="fr">Compétences</span><span lang="en">Skills</span></h2>
+    <p class="sub"><span lang="fr">Technologies et domaines</span><span lang="en">Technologies and domains</span></p>
+    <div class="grid g3">
+      <div class="card"><h3><span lang="fr">Systèmes & virtualisation</span><span lang="en">Systems & virtualization</span></h3>
+        <div class="tags"><span class="tag">Windows Server</span><span class="tag">Linux (Debian)</span><span class="tag">KVM / libvirt</span><span class="tag">Hyper-V</span><span class="tag">VMware vSphere</span><span class="tag">Docker</span><span class="tag">SQL Server</span></div></div>
+      <div class="card"><h3><span lang="fr">Identités & accès</span><span lang="en">Identity & access</span></h3>
+        <div class="tags"><span class="tag">Active Directory</span><span class="tag">Entra ID</span><span class="tag">GPO</span><span class="tag">MFA</span><span class="tag">IAM / RBAC</span><span class="tag">CyberArk</span></div></div>
+      <div class="card"><h3>Cloud</h3>
+        <div class="tags"><span class="tag">Microsoft Azure</span><span class="tag">Azure VM</span><span class="tag">Google Cloud</span><span class="tag">Microsoft 365</span></div></div>
+      <div class="card"><h3><span lang="fr">Sécurité</span><span lang="en">Security</span></h3>
+        <div class="tags"><span class="tag">EDR / EPP (ESET, Trend Micro)</span><span class="tag">PingCastle</span><span class="tag">Splunk</span><span class="tag">ISO/IEC 27001</span><span class="tag">pfSense / OPNsense</span></div></div>
+      <div class="card"><h3><span lang="fr">Réseau</span><span lang="en">Networking</span></h3>
+        <div class="tags"><span class="tag">VLAN</span><span class="tag">VPN IPsec</span><span class="tag">Fortinet</span><span class="tag">Cisco Meraki</span><span class="tag">DNS / DHCP</span></div></div>
+      <div class="card"><h3><span lang="fr">Continuité & supervision</span><span lang="en">Continuity & monitoring</span></h3>
+        <div class="tags"><span class="tag">PRA / PCA</span><span class="tag">Bareos</span><span class="tag">Beszel</span><span class="tag">Zabbix</span></div></div>
+      <div class="card"><h3><span lang="fr">ITSM & postes de travail</span><span lang="en">ITSM & endpoints</span></h3>
+        <div class="tags"><span class="tag">GLPI</span><span class="tag">ITIL</span><span class="tag">Workspace ONE</span><span class="tag">Intune (lab)</span><span class="tag">SCCM / MECM (lab)</span></div></div>
+      <div class="card"><h3><span lang="fr">Automatisation</span><span lang="en">Automation</span></h3>
+        <div class="tags"><span class="tag">Python</span><span class="tag">PowerShell</span><span class="tag">Bash</span><span class="tag">REST API</span><span class="tag">Google Apps Script</span></div></div>
+      <div class="card"><h3><span lang="fr">Applications métier & gestion</span><span lang="en">Business apps & management</span></h3>
+        <div class="tags"><span class="tag">Dynamics 365 F&O</span><span class="tag"><span lang="fr">Solutions d'encaissement</span><span lang="en">POS solutions</span></span><span class="tag"><span lang="fr">Gestion de projet</span><span lang="en">Project management</span></span><span class="tag"><span lang="fr">Gestion des prestataires</span><span lang="en">Vendor management</span></span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETS -->
+<section id="projets" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <h2><span lang="fr">Projets</span><span lang="en">Projects</span></h2>
+    <p class="sub"><span lang="fr">Une sélection de projets menés en entreprise, avec leur statut réel.</span><span lang="en">A selection of projects delivered at work, with their actual status.</span></p>
+    <div class="legend">
+      <span class="badge b-done"><span lang="fr">En production</span><span lang="en">In production</span></span>
+      <span class="badge b-wip"><span lang="fr">En cours</span><span lang="en">In progress</span></span>
+      <span class="badge b-plan"><span lang="fr">Conçu / en étude</span><span lang="en">Designed / under study</span></span>
+    </div>
+    <div class="grid g3">
+
+      <div class="card proj">
+        <div class="top"><h3><span lang="fr">Plan de reprise d'activité</span><span lang="en">Disaster recovery plan</span></h3><span class="badge b-done"><span lang="fr">En production</span><span lang="en">Production</span></span></div>
+        <div class="ctx">Prevas · 2026</div>
+        <p lang="fr">Mise en place d'un site de secours relié au site principal par VPN IPsec, avec des sauvegardes centralisées sous Bareos et des sauvegardes SQL Server automatisées (complètes et journaux de transaction). La démarche est progressive, centrée sur les serveurs critiques, et validée par des tests de restauration.</p>
+        <p lang="en">Set up a secondary site linked to the main site through an IPsec VPN, with centralized Bareos backups and automated SQL Server backups (full and transaction logs). The approach is phased, focused on critical servers, and validated through restore tests.</p>
+        <div class="tags"><span class="tag">KVM</span><span class="tag">Bareos</span><span class="tag">SQL Server</span><span class="tag">VPN IPsec</span></div>
       </div>
-    </section>
 
-    <section class="mb-12">
-  <h2 class="text-3xl font-bold text-blue-800 border-b-4 border-blue-200 pb-2 mb-4">Professional Summary</h2>
-  <p class="text-lg">
-    IT professional with over 3 years of practical experience across multi-site infrastructures, virtualized environments, secure networking, and IT service delivery. Proven expertise in leading end-to-end IT deployments, integrating modern security and monitoring tools, and aligning technical execution with operational needs.
-  </p>
-</section>
+      <div class="card proj">
+        <div class="top"><h3><span lang="fr">ITSM avec GLPI</span><span lang="en">ITSM with GLPI</span></h3><span class="badge b-done"><span lang="fr">En production</span><span lang="en">Production</span></span></div>
+        <div class="ctx">Prevas · 2026</div>
+        <p lang="fr">Déploiement de GLPI sous Linux et structuration du support (catégories, SLA, groupes de techniciens). J'ai développé des scripts Python qui utilisent l'API REST de GLPI pour automatiser la configuration et l'affectation des SLA selon la catégorie du ticket.</p>
+        <p lang="en">Deployed GLPI on Linux and structured the service desk (categories, SLAs, technician groups). I wrote Python scripts using the GLPI REST API to automate the configuration and assign SLAs based on ticket category.</p>
+        <div class="tags"><span class="tag">GLPI</span><span class="tag">Python</span><span class="tag">REST API</span><span class="tag">ITIL</span></div>
+      </div>
 
-<section class="mb-12">
-  <h2 class="text-3xl font-bold text-blue-800 border-b-4 border-blue-200 pb-2 mb-4">Core Competencies</h2>
-  <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-white p-6 rounded-lg shadow">
-    <ul class="list-disc list-inside space-y-2">
-      <li>Fortinet Firewalls, Site-to-Site & Access VPN</li>
-      <li>VMware vSphere, Hyper-V, Virtualized Datacenters</li>
-      <li>Meraki SD-WAN, VLAN Segmentation, ClearPass</li>
-      <li>Azure AD, IAM, MFA, AD/GPO Policies</li>
-    </ul>
-    <ul class="list-disc list-inside space-y-2">
-      <li>ERP: Dynamics 365 F&O, SAGE HR & GC</li>
-      <li>Monitoring: Splunk, SolarWinds, Power BI</li>
-      <li>Retail Systems: ERPLY UV, POS Backoffice</li>
-      <li>Automation: Python for multi-site deployments</li>
-    </ul>
+      <div class="card proj">
+        <div class="top"><h3><span lang="fr">Protection des postes (EDR)</span><span lang="en">Endpoint protection (EDR)</span></h3><span class="badge b-done"><span lang="fr">En production</span><span lang="en">Production</span></span></div>
+        <div class="ctx">Prevas · 2026</div>
+        <p lang="fr">Comparaison de deux solutions EDR du marché sur des critères techniques, budgétaires et d'exploitation, puis choix et déploiement de la solution retenue sur l'ensemble du parc.</p>
+        <p lang="en">Compared two market EDR solutions on technical, budget and operational criteria, then selected and rolled out the chosen solution across the whole fleet.</p>
+        <div class="tags"><span class="tag">ESET</span><span class="tag">Trend Micro</span><span class="tag">EDR</span></div>
+      </div>
+
+      <div class="card proj">
+        <div class="top"><h3><span lang="fr">Audit et feuille de route IT</span><span lang="en">IT audit and roadmap</span></h3><span class="badge b-done"><span lang="fr">Réalisé</span><span lang="en">Delivered</span></span></div>
+        <div class="ctx">Prevas · 2026</div>
+        <p lang="fr">Audit de maturité de l'infrastructure et audit de sécurité Active Directory, suivis d'une feuille de route de transformation présentée à la direction : projets priorisés, budget, planning, registre des risques et indicateurs de suivi.</p>
+        <p lang="en">Infrastructure maturity assessment and Active Directory security audit, followed by a transformation roadmap presented to senior management: prioritized projects, budget, schedule, risk register and KPIs.</p>
+        <div class="tags"><span class="tag">PingCastle</span><span class="tag">Active Directory</span><span class="tag"><span lang="fr">Gouvernance</span><span lang="en">Governance</span></span></div>
+      </div>
+
+      <div class="card proj">
+        <div class="top"><h3><span lang="fr">Supervision de l'infrastructure</span><span lang="en">Infrastructure monitoring</span></h3><span class="badge b-done"><span lang="fr">En production</span><span lang="en">Production</span></span></div>
+        <div class="ctx">Prevas · 2026</div>
+        <p lang="fr">Mise en place d'une supervision auto-hébergée des serveurs et des machines virtuelles pour suivre les ressources et détecter les incidents plus tôt.</p>
+        <p lang="en">Deployed self-hosted monitoring for servers and virtual machines to track resources and detect incidents earlier.</p>
+        <div class="tags"><span class="tag">Beszel</span><span class="tag">Linux</span><span class="tag">Docker</span></div>
+      </div>
+
+      <div class="card proj">
+        <div class="top"><h3><span lang="fr">Charte informatique</span><span lang="en">IT acceptable use policy</span></h3><span class="badge b-done"><span lang="fr">Réalisé</span><span lang="en">Delivered</span></span></div>
+        <div class="ctx">Prevas · 2026</div>
+        <p lang="fr">Rédaction de la charte informatique des utilisateurs, qui fixe les règles d'usage des ressources, de sécurité et de protection des données.</p>
+        <p lang="en">Wrote the user IT charter, setting the rules for resource use, security and data protection.</p>
+        <div class="tags"><span class="tag"><span lang="fr">Politique de sécurité</span><span lang="en">Security policy</span></span></div>
+      </div>
+
+      <div class="card proj">
+        <div class="top"><h3><span lang="fr">Portail RH : arrivées et départs</span><span lang="en">HR portal: joiners & leavers</span></h3><span class="badge b-wip"><span lang="fr">En cours</span><span lang="en">In progress</span></span></div>
+        <div class="ctx">Prevas · 2026</div>
+        <p lang="fr">Digitalisation des processus d'onboarding, d'offboarding et de mobilité interne avec un portail Google Apps Script : chaque responsable ne voit et ne valide que les tâches qui le concernent.</p>
+        <p lang="en">Digitalizing onboarding, offboarding and internal transfer processes with a Google Apps Script portal: each owner only sees and validates their own tasks.</p>
+        <div class="tags"><span class="tag">Google Apps Script</span><span class="tag">Google Sheets</span></div>
+      </div>
+
+      <div class="card proj">
+        <div class="top"><h3><span lang="fr">Gestion centralisée de l'impression</span><span lang="en">Centralized print management</span></h3><span class="badge b-wip"><span lang="fr">En cours</span><span lang="en">In progress</span></span></div>
+        <div class="ctx"><span lang="fr">Projet personnel</span><span lang="en">Personal project</span> · 2026</div>
+        <p lang="fr">Application auto-hébergée pour déployer et superviser les imprimantes, suivre les impressions, gérer des quotas et l'impression sécurisée, avec authentification Active Directory.</p>
+        <p lang="en">Self-hosted application to deploy and monitor printers, track printing, manage quotas and secure print release, with Active Directory authentication.</p>
+        <div class="tags"><span class="tag">Docker</span><span class="tag">Linux</span><span class="tag">Active Directory</span></div>
+      </div>
+
+      <div class="card proj">
+        <div class="top"><h3><span lang="fr">Migration vers Microsoft 365</span><span lang="en">Microsoft 365 migration</span></h3><span class="badge b-plan"><span lang="fr">En étude</span><span lang="en">Under study</span></span></div>
+        <div class="ctx">Prevas · 2026</div>
+        <p lang="fr">Cadrage de la migration de la messagerie et des outils collaboratifs vers Microsoft 365, avec synchronisation AD ↔ Entra ID, MFA et gestion des rôles.</p>
+        <p lang="en">Scoping the migration of email and collaboration tools to Microsoft 365, with AD ↔ Entra ID sync, MFA and role-based access.</p>
+        <div class="tags"><span class="tag">Microsoft 365</span><span class="tag">Entra Connect</span><span class="tag">MFA</span></div>
+      </div>
+
+      <div class="card proj">
+        <div class="top"><h3><span lang="fr">Solution d'encaissement Maroc & Afrique</span><span lang="en">POS solution, Morocco & Africa</span></h3><span class="badge b-done"><span lang="fr">Réalisé</span><span lang="en">Delivered</span></span></div>
+        <div class="ctx">Decathlon · 2024 – 2026</div>
+        <p lang="fr">Product owner de la solution d'encaissement : cycle de vie, évolutions, intégrations avec les partenaires, gestion des accès, formations et support N2/N3, en coordination entre les magasins et les équipes de développement. J'ai aussi porté le projet de migration de son authentification vers la solution IAM du groupe.</p>
+        <p lang="en">Product owner of the point-of-sale solution: lifecycle, enhancements, partner integrations, access management, training and L2/L3 support, coordinating between stores and development teams. I also led the project to migrate its authentication to the group IAM solution.</p>
+        <div class="tags"><span class="tag">Product ownership</span><span class="tag">IAM</span><span class="tag"><span lang="fr">Intégrations</span><span lang="en">Integrations</span></span></div>
+      </div>
+
+      <div class="card proj">
+        <div class="top"><h3><span lang="fr">Synchronisation AD ↔ Azure AD</span><span lang="en">AD ↔ Azure AD sync</span></h3><span class="badge b-done"><span lang="fr">Réalisé</span><span lang="en">Delivered</span></span></div>
+        <div class="ctx">Virgin Megastore · 2022 – 2024</div>
+        <p lang="fr">Participation à la synchronisation entre l'Active Directory local et Azure AD, et au projet de réorganisation des affectations de droits.</p>
+        <p lang="en">Took part in synchronizing on-premises Active Directory with Azure AD, and in the project to reorganize access rights assignments.</p>
+        <div class="tags"><span class="tag">Active Directory</span><span class="tag">Azure AD / Entra ID</span><span class="tag">IAM</span></div>
+      </div>
+
+      <div class="card proj">
+        <div class="top"><h3><span lang="fr">SMSI ISO/IEC 27001:2022</span><span lang="en">ISO/IEC 27001:2022 ISMS</span></h3><span class="badge b-done"><span lang="fr">Réalisé</span><span lang="en">Delivered</span></span></div>
+        <div class="ctx"><span lang="fr">Projet de fin d'études — Master</span><span lang="en">Master's thesis project</span></div>
+        <p lang="fr">Démarche de mise en place d'un système de management de la sécurité de l'information : périmètre, analyse des risques, contrôles de l'annexe A et plan de traitement.</p>
+        <p lang="en">Approach to implementing an information security management system: scope, risk assessment, Annex A controls and treatment plan.</p>
+        <div class="tags"><span class="tag">ISO 27001</span><span class="tag"><span lang="fr">Analyse de risques</span><span lang="en">Risk assessment</span></span></div>
+      </div>
+
+    </div>
   </div>
 </section>
 
-<section class="mb-12">
-  <h2 class="text-3xl font-bold text-blue-800 border-b-4 border-blue-200 pb-2 mb-4">Highlighted Projects</h2>
-  <div class="space-y-6">
-    <div class="bg-white p-5 rounded shadow">
-      <h3 class="text-xl font-bold text-indigo-700">Virgin Megastore – Multi-site Infrastructure Deployment</h3>
-      <p>Designed and built a full IT infrastructure for HQ and multiple store locations using FortiGate firewalls, site-to-site VPNs, and remote access VPNs. Supported vSphere-based virtualization, domain controllers, backup, redundancy, and critical applications such as SAGE, ZKTeco, Power BI.</p>
+<!-- PARCOURS -->
+<section id="parcours">
+  <div class="wrap">
+    <h2><span lang="fr">Parcours</span><span lang="en">Experience</span></h2>
+    <p class="sub"><span lang="fr">Expérience professionnelle</span><span lang="en">Professional experience</span></p>
+    <div class="tl">
+
+      <div class="job card">
+        <div class="head"><h3><span lang="fr">Responsable IT & Infrastructure</span><span lang="en">IT & Infrastructure Manager</span></h3><span class="when"><span lang="fr">Juin 2026 – aujourd'hui</span><span lang="en">Jun 2026 – present</span></span></div>
+        <div class="co">Prevas · Casablanca</div>
+        <ul lang="fr">
+          <li>Je pilote la transformation de l'infrastructure, rattaché à la direction générale, du cadrage des projets à leur mise en production.</li>
+          <li>J'assure le support N3 et l'exploitation des serveurs virtualisés sous KVM, de l'Active Directory et des bases SQL Server.</li>
+          <li>J'ai mis en place le plan de reprise d'activité, l'ITSM sous GLPI, l'EDR et la supervision.</li>
+          <li>Je gère les prestataires et les contrats fournisseurs, et j'encadre l'équipe IT.</li>
+        </ul>
+        <ul lang="en">
+          <li>Lead the infrastructure transformation, reporting to the CEO, from project scoping to production.</li>
+          <li>Provide L3 support and run KVM virtualized servers, Active Directory and SQL Server databases.</li>
+          <li>Delivered the disaster recovery plan, GLPI-based ITSM, EDR and monitoring.</li>
+          <li>Manage vendors and supplier contracts, and supervise the IT team.</li>
+        </ul>
+      </div>
+
+      <div class="job card">
+        <div class="head"><h3><span lang="fr">Responsable Informatique</span><span lang="en">IT Manager</span></h3><span class="when"><span lang="fr">Janv. 2024 – juin 2026</span><span lang="en">Jan 2024 – Jun 2026</span></span></div>
+        <div class="co">Decathlon Maroc · Casablanca</div>
+        <ul lang="fr">
+          <li>Référent Maroc et Afrique et product owner de la solution d'encaissement : évolutions, intégrations avec les partenaires du groupe, workflows, reporting et support N2/N3.</li>
+          <li>J'ai rédigé les processus et coordonné les magasins avec les équipes de développement et les fournisseurs.</li>
+          <li>J'ai géré le parc avec Workspace ONE, les accès privilégiés avec CyberArk et des ressources Google Cloud (VM, API).</li>
+        </ul>
+        <ul lang="en">
+          <li>Morocco & Africa lead and product owner of the point-of-sale solution: enhancements, integrations with group partners, workflows, reporting and L2/L3 support.</li>
+          <li>Wrote the processes and coordinated stores with development teams and suppliers.</li>
+          <li>Managed devices with Workspace ONE, privileged access with CyberArk and Google Cloud resources (VMs, APIs).</li>
+        </ul>
+      </div>
+
+      <div class="job card">
+        <div class="head"><h3>Junior IT Consultant</h3><span class="when"><span lang="fr">Mai 2022 – janv. 2024</span><span lang="en">May 2022 – Jan 2024</span></span></div>
+        <div class="co">Virgin Megastore · Casablanca</div>
+        <ul lang="fr">
+          <li>J'ai administré Azure (dont les machines virtuelles), Entra ID et l'Active Directory pour un parc de plus de 300 postes.</li>
+          <li>J'ai géré les accès et la configuration de Dynamics 365 F&O (caisses, stock, EDI) et assuré le support aux équipes RH et finance.</li>
+          <li>J'étais en charge du système d'encaissement : configuration du back-office, déploiement, relation avec les partenaires.</li>
+        </ul>
+        <ul lang="en">
+          <li>Administered Azure (including VMs), Entra ID and Active Directory for a fleet of 300+ workstations.</li>
+          <li>Managed access and configuration of Dynamics 365 F&O (POS, inventory, EDI) and supported HR and finance teams.</li>
+          <li>Owned the point-of-sale system: back-office configuration, deployment and partner relations.</li>
+        </ul>
+      </div>
+
     </div>
-    <div class="bg-white p-5 rounded shadow">
-      <h3 class="text-xl font-bold text-indigo-700">ERP & POS Integration – Dynamics 365 F&O</h3>
-      <p>Managed ERP backoffice (F&O), POS systems, and Azure AD authentication. Supported user access, data analytics integration with Power BI, and functional enhancements to POS systems.</p>
-    </div>
-    <div class="bg-white p-5 rounded shadow">
-      <h3 class="text-xl font-bold text-indigo-700">Decathlon – SD-WAN & VLAN Segmentation Project</h3>
-      <p>Led segmentation of network infrastructure using Meraki SD-WAN and ClearPass integration. Designed VLAN per device category, integrated IPAM for address management, and used Python scripts to automate deployment across multiple locations.</p>
-    </div>
-    <div class="bg-white p-5 rounded shadow">
-      <h3 class="text-xl font-bold text-indigo-700">POS System Upgrade – ERPLY Unified Version</h3>
-      <p>Led deployment of ERPLY UV for all Decathlon stores. Coordinated UAT/prod environments, integrated new payment methods, configured promotions and backoffice systems in collaboration with retail operations.</p>
-    </div>
-    <div class="bg-white p-5 rounded shadow">
-  <h3 class="text-xl font-bold text-indigo-700">RFID Cloud Migration</h3>
-  <p>Led the successful migration of Decathlon's on-premise RFID solution to a Microsoft Azure cloud-based platform. This project involved assessing the existing hardware/software environment, designing the new cloud architecture, reconfiguring RFID endpoints for cloud access, setting up secure connectivity, and testing real-time data synchronization. The result was improved availability, scalability, and centralized management of RFID data across all store sites.</p>
-</div>
-<div class="bg-white p-5 rounded shadow">
-  <h3 class="text-xl font-bold text-indigo-700">Store & Warehouse Openings and Closures</h3>
-  <p>Managed the full IT infrastructure lifecycle for new openings and closures across multiple Virgin and Decathlon locations, including Marina Mall, Marrakech, Derbghallef, Tanger Med Booster, and Mohammedia warehouse. Tasks included site surveys, IT planning, LAN/Wi-Fi deployment, POS installation, server setup, equipment provisioning, Active Directory integration, and coordination with external vendors. Ensured business continuity and IT tool readiness for both openings and decommissions.</p>
-</div>
   </div>
 </section>
 
-<section class="mb-12">
-  <h2 class="text-3xl font-bold text-blue-800 border-b-4 border-blue-200 pb-2 mb-4">Certifications</h2>
-  <ul class="list-disc list-inside bg-white p-6 rounded-lg shadow space-y-2">
-    <li>Microsoft AZ-900, AZ-800, AZ-801</li>
-    <li>CCNA 200-301 – Cisco</li>
-    <li>Linux LPIC 101 & 102</li>
-    <li>CompTIA A+</li>
-    <li>Cisco Meraki ECMS</li>
-  </ul>
-</section>
-
-<section>
-  <h2 class="text-3xl font-bold text-blue-800 border-b-4 border-blue-200 pb-2 mb-4">Contact</h2>
-  <div class="bg-white p-6 rounded-lg shadow">
-    <p>Email: <a href="mailto:aymanelkhalifi.lp@gmail.com" class="text-blue-600 font-medium">aymanelkhalifi.lp@gmail.com</a></p>
-    <p>Phone: +212 645 168 470</p>
-    <p>Location: Casablanca, Morocco</p>
+<!-- CERTIFICATIONS -->
+<section id="certifications" style="padding-top:0">
+  <div class="wrap">
+    <div class="grid g3">
+      <div class="card">
+        <h2 style="font-size:20px;margin-bottom:12px">Certifications</h2>
+        <ul class="certs">
+          <li>Cisco CCNA 200-301 <span class="st"><span lang="fr">Obtenue</span><span lang="en">Certified</span></span></li>
+          <li>LPIC-1 (101-500 & 102-500) <span class="st"><span lang="fr">Obtenue</span><span lang="en">Certified</span></span></li>
+          <li>Microsoft AZ-900 <span class="st"><span lang="fr">Obtenue</span><span lang="en">Certified</span></span></li>
+          <li>CompTIA A+ Core <span class="st"><span lang="fr">Obtenue</span><span lang="en">Certified</span></span></li>
+          <li>Cisco Meraki ECMS <span class="st"><span lang="fr">Obtenue</span><span lang="en">Certified</span></span></li>
+          <li>Microsoft AZ-800 / AZ-801 / AZ-104 <span class="st"><span lang="fr">Préparées</span><span lang="en">Prepared</span></span></li>
+          <li>Microsoft AZ-500 · Cisco CCNP <span class="st"><span lang="fr">En préparation</span><span lang="en">In progress</span></span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2 style="font-size:20px;margin-bottom:12px"><span lang="fr">Formation</span><span lang="en">Education</span></h2>
+        <ul class="certs">
+          <li><span><span lang="fr">MBA Gestion de projet</span><span lang="en">MBA, Project Management</span> — Wesford</span><span class="st"><span lang="fr">En cours</span><span lang="en">Ongoing</span></span></li>
+          <li><span><span lang="fr">Master Cybersécurité</span><span lang="en">Master's in Cybersecurity</span> — Supemir</span><span class="st">2026</span></li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
-  </main>
 
-  <footer class="bg-gray-900 text-white text-center py-6 mt-12">
-    <p class="text-sm">&copy; 2025 Ayman El Khalifi. All rights reserved.</p>
-  </footer>
+<footer id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p><span lang="fr">Ouvert aux opportunités au Maroc et au Canada.</span><span lang="en">Open to opportunities in Morocco and Canada.</span></p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:aymanelkhalifi@outlook.com">aymanelkhalifi@outlook.com</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/ayman-elkhalifi" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <small>© 2026 Ayman El Khalifi</small>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var btn = document.getElementById('langBtn');
+    function set(l){
+      document.body.classList.toggle('en', l === 'en');
+      document.documentElement.lang = l;
+      btn.textContent = l === 'en' ? 'FR' : 'EN';
+      try { localStorage.setItem('lang', l); } catch(e) {}
+    }
+    var saved = null;
+    try { saved = localStorage.getItem('lang'); } catch(e) {}
+    if (location.hash === '#en') saved = 'en';
+    set(saved || 'fr');
+    btn.addEventListener('click', function(){ set(document.body.classList.contains('en') ? 'fr' : 'en'); });
+  })();
+</script>
 </body>
 </html>
