@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ayman El Khalifi — Ingénieur Systèmes & Infrastructure</title>
-<meta name="description" content="Portfolio d'Ayman El Khalifi — ingénieur systèmes et infrastructure, Casablanca. Infrastructure, cloud Azure, IAM, ITSM, continuité d'activité et sécurité.">
+<meta name="description" content="Portfolio d'Ayman El Khalifi — ingénieur systèmes et infrastructure, Casablanca. Infrastructure, cloud Azure, IAM, réseau, ITSM, supervision, continuité d'activité et sécurité.">
 <style>
   :root{
     --bg:#f6f7fb; --card:#ffffff; --ink:#14213d; --muted:#5b6478; --line:#e3e7ef;
@@ -61,6 +61,16 @@
   .b-done{background:var(--done-bg);color:var(--done)}
   .b-wip{background:var(--wip-bg);color:var(--wip)}
   .b-plan{background:var(--plan-bg);color:var(--plan)}
+  .g2{grid-template-columns:repeat(auto-fill,minmax(440px,1fr))}
+  @media(max-width:520px){.g2{grid-template-columns:1fr}}
+  h3.group{font-size:18px;margin:34px 0 14px;padding-bottom:6px;border-bottom:2px solid var(--accent-soft)}
+  .feat ul{padding-left:18px;margin-bottom:14px;font-size:14.5px}
+  .feat li{margin-bottom:5px}
+  .feat p{flex:0}
+  .kpis{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .kpis>span{background:#f1f4f9;border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:13px;color:var(--muted)}
+  .kpis b{color:var(--ink);font-size:15px}
+  .proj .tags{margin-top:auto}
   .legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
 
   /* timeline */
@@ -130,8 +140,8 @@
   <div class="wrap">
     <h2><span lang="fr">Profil</span><span lang="en">About</span></h2>
     <div class="card">
-      <p lang="fr">Aujourd'hui Responsable IT & Infrastructure dans un groupe de courtage en assurance, je pilote la transformation de l'infrastructure : audit, feuille de route, plan de reprise d'activité, ITSM, sécurité des postes et gestion des prestataires. Auparavant, j'ai été Responsable Informatique et product owner de la solution d'encaissement sur le périmètre Maroc et Afrique chez Decathlon, puis consultant IT chez Virgin Megastore, où j'ai travaillé sur Azure, Entra ID, Active Directory et Dynamics 365. Titulaire d'un Master en Data Center et Cybersécurité, je prépare un MBA en gestion de projet.</p>
-      <p lang="en">Currently IT & Infrastructure Manager at an insurance brokerage group, I lead the infrastructure transformation: audit, roadmap, disaster recovery, ITSM, endpoint security and vendor management. Previously, I was IT Manager and product owner of the point-of-sale solution for Morocco and Africa at Decathlon, and IT consultant at Virgin Megastore, working on Azure, Entra ID, Active Directory and Dynamics 365. I hold a Master's degree in Data Center & Cybersecurity and am currently pursuing an MBA in project management.</p>
+      <p lang="fr">Aujourd'hui Responsable IT & Infrastructure dans un groupe de courtage en assurance, je pilote la transformation de l'infrastructure : audit, feuille de route, plan de reprise d'activité, plateforme ITSM, supervision, sécurité (XDR, SIEM), migration de la virtualisation et gestion des prestataires. Auparavant, j'ai été Responsable Informatique chez Decathlon, où j'ai mené la segmentation du réseau des sites et piloté, en tant que chef de projet Maroc et Afrique, la migration du système d'encaissement, puis consultant IT chez Virgin Megastore, où j'ai travaillé sur Azure, Entra ID, Active Directory et Dynamics 365. Titulaire d'un Master en Data Center et Cybersécurité, je prépare un MBA en gestion de projet.</p>
+      <p lang="en">Currently IT & Infrastructure Manager at an insurance brokerage group, I lead the infrastructure transformation: audit, roadmap, disaster recovery, ITSM platform, monitoring, security (XDR, SIEM), virtualization migration and vendor management. Previously, I was IT Manager at Decathlon, where I led the network segmentation of the sites and managed, as project manager for Morocco and Africa, the migration of the point-of-sale system, and IT consultant at Virgin Megastore, working on Azure, Entra ID, Active Directory and Dynamics 365. I hold a Master's degree in Data Center & Cybersecurity and am currently pursuing an MBA in project management.</p>
     </div>
   </div>
 </section>
@@ -143,17 +153,17 @@
     <p class="sub"><span lang="fr">Technologies et domaines</span><span lang="en">Technologies and domains</span></p>
     <div class="grid g3">
       <div class="card"><h3><span lang="fr">Systèmes & virtualisation</span><span lang="en">Systems & virtualization</span></h3>
-        <div class="tags"><span class="tag">Windows Server</span><span class="tag">Linux (Debian)</span><span class="tag">KVM / libvirt</span><span class="tag">Hyper-V</span><span class="tag">VMware vSphere</span><span class="tag">Docker</span><span class="tag">SQL Server</span></div></div>
+        <div class="tags"><span class="tag">Windows Server</span><span class="tag">Linux (Debian)</span><span class="tag">KVM / libvirt</span><span class="tag">Proxmox VE</span><span class="tag">Hyper-V</span><span class="tag">VMware vSphere</span><span class="tag">Docker</span><span class="tag">SQL Server</span></div></div>
       <div class="card"><h3><span lang="fr">Identités & accès</span><span lang="en">Identity & access</span></h3>
         <div class="tags"><span class="tag">Active Directory</span><span class="tag">Entra ID</span><span class="tag">GPO</span><span class="tag">MFA</span><span class="tag">IAM / RBAC</span><span class="tag">CyberArk</span></div></div>
       <div class="card"><h3>Cloud</h3>
         <div class="tags"><span class="tag">Microsoft Azure</span><span class="tag">Azure VM</span><span class="tag">Google Cloud</span><span class="tag">Microsoft 365</span></div></div>
       <div class="card"><h3><span lang="fr">Sécurité</span><span lang="en">Security</span></h3>
-        <div class="tags"><span class="tag">EDR / EPP (ESET, Trend Micro)</span><span class="tag">PingCastle</span><span class="tag">Splunk</span><span class="tag">ISO/IEC 27001</span><span class="tag">pfSense / OPNsense</span></div></div>
+        <div class="tags"><span class="tag">XDR / EDR</span><span class="tag">Wazuh (SIEM)</span><span class="tag">ESET · Trend Micro</span><span class="tag">PingCastle</span><span class="tag">Splunk</span><span class="tag">ISO/IEC 27001</span><span class="tag">pfSense / OPNsense</span></div></div>
       <div class="card"><h3><span lang="fr">Réseau</span><span lang="en">Networking</span></h3>
-        <div class="tags"><span class="tag">VLAN</span><span class="tag">VPN IPsec</span><span class="tag">Fortinet</span><span class="tag">Cisco Meraki</span><span class="tag">DNS / DHCP</span></div></div>
+        <div class="tags"><span class="tag">VLAN</span><span class="tag">VPN IPsec</span><span class="tag">Fortinet</span><span class="tag">Cisco Meraki MX / MS / MR</span><span class="tag">ACL</span><span class="tag">DNS / DHCP</span></div></div>
       <div class="card"><h3><span lang="fr">Continuité & supervision</span><span lang="en">Continuity & monitoring</span></h3>
-        <div class="tags"><span class="tag">PRA / PCA</span><span class="tag">Bareos</span><span class="tag">Beszel</span><span class="tag">Zabbix</span></div></div>
+        <div class="tags"><span class="tag">PRA / PCA</span><span class="tag">Bareos</span><span class="tag">Zabbix</span><span class="tag">SNMP / Syslog</span><span class="tag">Beszel</span></div></div>
       <div class="card"><h3><span lang="fr">ITSM & postes de travail</span><span lang="en">ITSM & endpoints</span></h3>
         <div class="tags"><span class="tag">GLPI</span><span class="tag">ITIL</span><span class="tag">Workspace ONE</span><span class="tag">Intune (lab)</span><span class="tag">SCCM / MECM (lab)</span></div></div>
       <div class="card"><h3><span lang="fr">Automatisation</span><span lang="en">Automation</span></h3>
@@ -168,100 +178,223 @@
 <section id="projets" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
   <div class="wrap">
     <h2><span lang="fr">Projets</span><span lang="en">Projects</span></h2>
-    <p class="sub"><span lang="fr">Une sélection de projets menés en entreprise, avec leur statut réel.</span><span lang="en">A selection of projects delivered at work, with their actual status.</span></p>
+    <p class="sub"><span lang="fr">Les principaux projets que j'ai menés en entreprise, avec leur périmètre et leur statut réel.</span><span lang="en">The main projects I have led at work, with their scope and actual status.</span></p>
     <div class="legend">
-      <span class="badge b-done"><span lang="fr">En production</span><span lang="en">In production</span></span>
+      <span class="badge b-done"><span lang="fr">En production / réalisé</span><span lang="en">In production / delivered</span></span>
       <span class="badge b-wip"><span lang="fr">En cours</span><span lang="en">In progress</span></span>
       <span class="badge b-plan"><span lang="fr">Conçu / en étude</span><span lang="en">Designed / under study</span></span>
     </div>
-    <div class="grid g3">
 
-      <div class="card proj">
-        <div class="top"><h3><span lang="fr">Plan de reprise d'activité</span><span lang="en">Disaster recovery plan</span></h3><span class="badge b-done"><span lang="fr">En production</span><span lang="en">Production</span></span></div>
+    <h3 class="group"><span lang="fr">Prevas — transformation de l'infrastructure</span><span lang="en">Prevas — infrastructure transformation</span></h3>
+    <div class="grid g2">
+
+      <!-- ITSM -->
+      <article class="card proj feat">
+        <div class="top"><h3><span lang="fr">Plateforme ITSM complète avec GLPI</span><span lang="en">End-to-end ITSM platform with GLPI</span></h3><span class="badge b-done"><span lang="fr">En production</span><span lang="en">Production</span></span></div>
         <div class="ctx">Prevas · 2026</div>
-        <p lang="fr">Mise en place d'un site de secours relié au site principal par VPN IPsec, avec des sauvegardes centralisées sous Bareos et des sauvegardes SQL Server automatisées (complètes et journaux de transaction). La démarche est progressive, centrée sur les serveurs critiques, et validée par des tests de restauration.</p>
-        <p lang="en">Set up a secondary site linked to the main site through an IPsec VPN, with centralized Bareos backups and automated SQL Server backups (full and transaction logs). The approach is phased, focused on critical servers, and validated through restore tests.</p>
-        <div class="tags"><span class="tag">KVM</span><span class="tag">Bareos</span><span class="tag">SQL Server</span><span class="tag">VPN IPsec</span></div>
-      </div>
+        <p lang="fr">Mise en place d'une plateforme unique pour piloter l'ensemble du service IT de l'entreprise selon les bonnes pratiques ITIL : demandes, incidents, changements, parc et projets.</p>
+        <p lang="en">Built a single platform to run the company's entire IT service following ITIL practices: requests, incidents, changes, assets and projects.</p>
+        <ul lang="fr">
+          <li>Gestion automatisée des tickets : collecte par e-mail, catégorisation, règles d'affectation aux groupes de techniciens et attribution automatique des SLA selon la catégorie.</li>
+          <li>Inventaire automatisé du parc avec l'agent GLPI : postes, serveurs, logiciels et périphériques remontés et mis à jour sans saisie manuelle.</li>
+          <li>Processus de gestion des incidents et des changements formalisés dans l'outil, avec circuits de validation et suivi des délais.</li>
+          <li>Suivi des projets IT directement dans GLPI, base de connaissances et tableaux de bord pour la direction.</li>
+          <li>Configuration industrialisée par des scripts Python qui s'appuient sur l'API REST de GLPI.</li>
+        </ul>
+        <ul lang="en">
+          <li>Automated ticket handling: email collection, categorization, assignment rules to technician groups and automatic SLA assignment by category.</li>
+          <li>Automated asset inventory with the GLPI agent: workstations, servers, software and peripherals reported and kept up to date without manual entry.</li>
+          <li>Incident and change management processes formalized in the tool, with approval workflows and deadline tracking.</li>
+          <li>IT project tracking directly in GLPI, knowledge base and dashboards for management.</li>
+          <li>Configuration automated with Python scripts built on the GLPI REST API.</li>
+        </ul>
+        <div class="kpis"><span><b>8</b> SLA</span><span><b>47</b> <span lang="fr">catégories</span><span lang="en">categories</span></span><span><b>7</b> <span lang="fr">groupes</span><span lang="en">groups</span></span></div>
+        <div class="tags"><span class="tag">GLPI 11</span><span class="tag">ITIL</span><span class="tag">GLPI Agent</span><span class="tag">Python</span><span class="tag">REST API</span><span class="tag">Debian</span><span class="tag">MariaDB</span></div>
+      </article>
 
-      <div class="card proj">
-        <div class="top"><h3><span lang="fr">ITSM avec GLPI</span><span lang="en">ITSM with GLPI</span></h3><span class="badge b-done"><span lang="fr">En production</span><span lang="en">Production</span></span></div>
+      <!-- SECURITE -->
+      <article class="card proj feat">
+        <div class="top"><h3><span lang="fr">Programme sécurité : XDR et centralisation des logs</span><span lang="en">Security program: XDR and log centralization</span></h3><span class="badge b-wip"><span lang="fr">En cours</span><span lang="en">In progress</span></span></div>
         <div class="ctx">Prevas · 2026</div>
-        <p lang="fr">Déploiement de GLPI sous Linux et structuration du support (catégories, SLA, groupes de techniciens). J'ai développé des scripts Python qui utilisent l'API REST de GLPI pour automatiser la configuration et l'affectation des SLA selon la catégorie du ticket.</p>
-        <p lang="en">Deployed GLPI on Linux and structured the service desk (categories, SLAs, technician groups). I wrote Python scripts using the GLPI REST API to automate the configuration and assign SLAs based on ticket category.</p>
-        <div class="tags"><span class="tag">GLPI</span><span class="tag">Python</span><span class="tag">REST API</span><span class="tag">ITIL</span></div>
-      </div>
+        <p lang="fr">Renouvellement complet de la protection du parc et mise en place d'une capacité de détection et d'analyse centralisée des événements de sécurité.</p>
+        <p lang="en">Full renewal of endpoint protection and creation of a centralized capability to detect and analyze security events.</p>
+        <ul lang="fr">
+          <li>Plan de renouvellement de l'antivirus : étude comparative des solutions du marché, analyse de compatibilité du parc poste par poste, choix et budget.</li>
+          <li>Déploiement d'une solution XDR sur les postes et les serveurs, avec politiques de protection, isolation et réponse aux incidents.</li>
+          <li>Mise en place de Wazuh pour la collecte, la corrélation et l'analyse des logs (serveurs, Active Directory, pare-feu), avec tableaux de bord et alertes.</li>
+          <li>Durcissement de l'Active Directory à partir d'un audit PingCastle.</li>
+        </ul>
+        <ul lang="en">
+          <li>Antivirus renewal plan: comparative study of market solutions, device-by-device compatibility analysis, selection and budget.</li>
+          <li>Rollout of an XDR solution on workstations and servers, with protection policies, isolation and incident response.</li>
+          <li>Deployment of Wazuh to collect, correlate and analyze logs (servers, Active Directory, firewalls), with dashboards and alerts.</li>
+          <li>Active Directory hardening based on a PingCastle audit.</li>
+        </ul>
+        <div class="tags"><span class="tag">XDR / EDR</span><span class="tag">Wazuh</span><span class="tag">SIEM</span><span class="tag">ESET</span><span class="tag">Trend Micro</span><span class="tag">PingCastle</span></div>
+      </article>
 
-      <div class="card proj">
-        <div class="top"><h3><span lang="fr">Protection des postes (EDR)</span><span lang="en">Endpoint protection (EDR)</span></h3><span class="badge b-done"><span lang="fr">En production</span><span lang="en">Production</span></span></div>
+      <!-- ZABBIX -->
+      <article class="card proj feat">
+        <div class="top"><h3><span lang="fr">Supervision complète de l'infrastructure avec Zabbix</span><span lang="en">Full infrastructure monitoring with Zabbix</span></h3><span class="badge b-wip"><span lang="fr">En cours</span><span lang="en">In progress</span></span></div>
         <div class="ctx">Prevas · 2026</div>
-        <p lang="fr">Comparaison de deux solutions EDR du marché sur des critères techniques, budgétaires et d'exploitation, puis choix et déploiement de la solution retenue sur l'ensemble du parc.</p>
-        <p lang="en">Compared two market EDR solutions on technical, budget and operational criteria, then selected and rolled out the chosen solution across the whole fleet.</p>
-        <div class="tags"><span class="tag">ESET</span><span class="tag">Trend Micro</span><span class="tag">EDR</span></div>
-      </div>
+        <p lang="fr">Mise en place d'une supervision centralisée couvrant le site principal et le site de secours, pour détecter les incidents avant qu'ils n'impactent les utilisateurs.</p>
+        <p lang="en">Centralized monitoring covering the main site and the recovery site, to detect incidents before they affect users.</p>
+        <ul lang="fr">
+          <li>Supervision des serveurs, des machines virtuelles et des équipements réseau (SNMP, agents, découverte automatique).</li>
+          <li>Surveillance des tunnels VPN IPsec entre les sites et de la disponibilité des liens.</li>
+          <li>Centralisation des logs (syslog) et contrôle des sauvegardes : succès, échecs et volumes des jobs.</li>
+          <li>Alertes par e-mail, tableaux de bord et rapports quotidiens envoyés automatiquement.</li>
+        </ul>
+        <ul lang="en">
+          <li>Monitoring of servers, virtual machines and network devices (SNMP, agents, auto-discovery).</li>
+          <li>Monitoring of the IPsec VPN tunnels between sites and link availability.</li>
+          <li>Log centralization (syslog) and backup checks: job success, failures and volumes.</li>
+          <li>Email alerts, dashboards and automated daily reports.</li>
+        </ul>
+        <div class="tags"><span class="tag">Zabbix</span><span class="tag">PostgreSQL</span><span class="tag">SNMP</span><span class="tag">Syslog</span><span class="tag">VPN IPsec</span></div>
+      </article>
 
-      <div class="card proj">
+      <!-- PROXMOX -->
+      <article class="card proj feat">
+        <div class="top"><h3><span lang="fr">Migration de la virtualisation KVM vers Proxmox VE</span><span lang="en">Virtualization migration from KVM to Proxmox VE</span></h3><span class="badge b-wip"><span lang="fr">En cours</span><span lang="en">In progress</span></span></div>
+        <div class="ctx">Prevas · 2026</div>
+        <p lang="fr">Migration de l'ensemble des machines virtuelles de production hébergées sous KVM/libvirt vers une plateforme Proxmox VE, plus simple à exploiter et à sauvegarder.</p>
+        <p lang="en">Migration of all production virtual machines hosted on KVM/libvirt to a Proxmox VE platform that is easier to operate and back up.</p>
+        <ul lang="fr">
+          <li>Inventaire et priorisation des machines virtuelles : contrôleurs de domaine, SQL Server, applications métier, fichiers, GLPI.</li>
+          <li>Plan de migration par lots avec fenêtres de maintenance, tests de démarrage et plan de retour arrière.</li>
+          <li>Reprise des sauvegardes des machines migrées et validation par des tests de restauration.</li>
+        </ul>
+        <ul lang="en">
+          <li>Inventory and prioritization of virtual machines: domain controllers, SQL Server, business applications, file server, GLPI.</li>
+          <li>Batch migration plan with maintenance windows, boot tests and rollback plan.</li>
+          <li>Backups of migrated machines re-established and validated through restore tests.</li>
+        </ul>
+        <div class="kpis"><span><b>20</b> <span lang="fr">machines virtuelles</span><span lang="en">virtual machines</span></span></div>
+        <div class="tags"><span class="tag">Proxmox VE</span><span class="tag">KVM / libvirt</span><span class="tag">Windows Server</span><span class="tag">Linux</span></div>
+      </article>
+
+      <!-- PRA -->
+      <article class="card proj feat">
+        <div class="top"><h3><span lang="fr">Plan de reprise d'activité et site de secours</span><span lang="en">Disaster recovery plan and recovery site</span></h3><span class="badge b-done"><span lang="fr">En production</span><span lang="en">Production</span></span></div>
+        <div class="ctx">Prevas · 2026</div>
+        <p lang="fr">Mise en place d'un site de secours relié au site principal par VPN IPsec, avec une démarche progressive centrée sur les serveurs critiques.</p>
+        <p lang="en">Set up a recovery site linked to the main site through an IPsec VPN, with a phased approach focused on critical servers.</p>
+        <ul lang="fr">
+          <li>Sauvegardes centralisées sous Bareos, compressées et chiffrées, puis transférées vers le site de secours.</li>
+          <li>Sauvegardes SQL Server automatisées : complètes chaque jour et journaux de transaction en continu.</li>
+          <li>Machines de reprise préparées sur le site de secours et validées par des tests de restauration.</li>
+        </ul>
+        <ul lang="en">
+          <li>Centralized Bareos backups, compressed and encrypted, then transferred to the recovery site.</li>
+          <li>Automated SQL Server backups: daily full and continuous transaction log backups.</li>
+          <li>Recovery machines prepared on the secondary site and validated through restore tests.</li>
+        </ul>
+        <div class="tags"><span class="tag">Bareos</span><span class="tag">SQL Server</span><span class="tag">KVM</span><span class="tag">VPN IPsec</span><span class="tag">pfSense</span></div>
+      </article>
+
+      <!-- AUDIT -->
+      <article class="card proj feat">
         <div class="top"><h3><span lang="fr">Audit et feuille de route IT</span><span lang="en">IT audit and roadmap</span></h3><span class="badge b-done"><span lang="fr">Réalisé</span><span lang="en">Delivered</span></span></div>
         <div class="ctx">Prevas · 2026</div>
-        <p lang="fr">Audit de maturité de l'infrastructure et audit de sécurité Active Directory, suivis d'une feuille de route de transformation présentée à la direction : projets priorisés, budget, planning, registre des risques et indicateurs de suivi.</p>
-        <p lang="en">Infrastructure maturity assessment and Active Directory security audit, followed by a transformation roadmap presented to senior management: prioritized projects, budget, schedule, risk register and KPIs.</p>
+        <p lang="fr">Audit de maturité de l'infrastructure et audit de sécurité de l'Active Directory, suivis d'une feuille de route de transformation présentée à la direction générale.</p>
+        <p lang="en">Infrastructure maturity assessment and Active Directory security audit, followed by a transformation roadmap presented to senior management.</p>
+        <ul lang="fr">
+          <li>Projets priorisés avec budget, planning et registre des risques.</li>
+          <li>Architecture cible multi-sites et indicateurs de suivi.</li>
+          <li>Charte informatique des utilisateurs rédigée dans la foulée.</li>
+        </ul>
+        <ul lang="en">
+          <li>Prioritized projects with budget, schedule and risk register.</li>
+          <li>Multi-site target architecture and KPIs.</li>
+          <li>User IT charter written as part of the program.</li>
+        </ul>
         <div class="tags"><span class="tag">PingCastle</span><span class="tag">Active Directory</span><span class="tag"><span lang="fr">Gouvernance</span><span lang="en">Governance</span></span></div>
-      </div>
+      </article>
 
-      <div class="card proj">
-        <div class="top"><h3><span lang="fr">Supervision de l'infrastructure</span><span lang="en">Infrastructure monitoring</span></h3><span class="badge b-done"><span lang="fr">En production</span><span lang="en">Production</span></span></div>
-        <div class="ctx">Prevas · 2026</div>
-        <p lang="fr">Mise en place d'une supervision auto-hébergée des serveurs et des machines virtuelles pour suivre les ressources et détecter les incidents plus tôt.</p>
-        <p lang="en">Deployed self-hosted monitoring for servers and virtual machines to track resources and detect incidents earlier.</p>
-        <div class="tags"><span class="tag">Beszel</span><span class="tag">Linux</span><span class="tag">Docker</span></div>
-      </div>
+    </div>
 
-      <div class="card proj">
-        <div class="top"><h3><span lang="fr">Charte informatique</span><span lang="en">IT acceptable use policy</span></h3><span class="badge b-done"><span lang="fr">Réalisé</span><span lang="en">Delivered</span></span></div>
-        <div class="ctx">Prevas · 2026</div>
-        <p lang="fr">Rédaction de la charte informatique des utilisateurs, qui fixe les règles d'usage des ressources, de sécurité et de protection des données.</p>
-        <p lang="en">Wrote the user IT charter, setting the rules for resource use, security and data protection.</p>
-        <div class="tags"><span class="tag"><span lang="fr">Politique de sécurité</span><span lang="en">Security policy</span></span></div>
-      </div>
+    <h3 class="group"><span lang="fr">Decathlon Maroc — réseau et système d'encaissement</span><span lang="en">Decathlon Morocco — network and point-of-sale system</span></h3>
+    <div class="grid g2">
+
+      <!-- MERAKI -->
+      <article class="card proj feat">
+        <div class="top"><h3><span lang="fr">Segmentation du réseau par type d'équipement</span><span lang="en">Network segmentation by device type</span></h3><span class="badge b-done"><span lang="fr">Réalisé</span><span lang="en">Delivered</span></span></div>
+        <div class="ctx">Decathlon Maroc · 2024 – 2026</div>
+        <p lang="fr">Refonte du réseau des sites sur la solution Cisco Meraki pour isoler chaque famille d'équipements, réduire la surface d'attaque et simplifier l'exploitation.</p>
+        <p lang="en">Redesign of the site networks on Cisco Meraki to isolate each device family, reduce the attack surface and simplify operations.</p>
+        <ul lang="fr">
+          <li>Conception d'un plan d'adressage avec un VLAN par type d'équipement : serveurs, postes utilisateurs, encaissement, impression, Wi-Fi interne, Wi-Fi invités et administration des équipements réseau.</li>
+          <li>Déploiement sur les pare-feu Meraki MX, les commutateurs MS et les bornes Wi-Fi MR, avec un SSID rattaché à chaque VLAN Wi-Fi.</li>
+          <li>Règles de filtrage entre VLAN et isolation complète du réseau invités.</li>
+          <li>Bascule site par site, sans interruption de l'activité des magasins.</li>
+        </ul>
+        <ul lang="en">
+          <li>Addressing plan with one VLAN per device type: servers, end-user workstations, point of sale, printing, internal Wi-Fi, guest Wi-Fi and network device management.</li>
+          <li>Rollout on Meraki MX firewalls, MS switches and MR access points, with an SSID mapped to each Wi-Fi VLAN.</li>
+          <li>Inter-VLAN filtering rules and full isolation of the guest network.</li>
+          <li>Site-by-site cutover with no disruption to store operations.</li>
+        </ul>
+        <div class="kpis"><span><b>7</b> VLAN</span><span><b>5</b> sites</span><span><b>600+</b> <span lang="fr">équipements</span><span lang="en">devices</span></span></div>
+        <div class="tags"><span class="tag">Cisco Meraki MX</span><span class="tag">Meraki MS</span><span class="tag">Meraki MR</span><span class="tag">VLAN</span><span class="tag">ACL</span></div>
+      </article>
+
+      <!-- ENCAISSEMENT -->
+      <article class="card proj feat">
+        <div class="top"><h3><span lang="fr">Migration et modernisation du système d'encaissement</span><span lang="en">Point-of-sale system migration and modernization</span></h3><span class="badge b-done"><span lang="fr">Réalisé</span><span lang="en">Delivered</span></span></div>
+        <div class="ctx"><span lang="fr">Decathlon · Maroc & Afrique · chef de projet</span><span lang="en">Decathlon · Morocco & Africa · project manager</span></div>
+        <p lang="fr">Chef de projet de la migration complète de l'outil d'encaissement sur le périmètre Maroc et Afrique, en coordination avec les équipes de développement du groupe.</p>
+        <p lang="en">Project manager for the full migration of the point-of-sale tool across Morocco and Africa, working with the group's development teams.</p>
+        <ul lang="fr">
+          <li>Renforcement de la sécurité et de l'intégrité des transactions, et migration de l'authentification vers la solution IAM du groupe.</li>
+          <li>Mise en compatibilité avec les outils du groupe : data analytics et entrepôt de données, supervision et outils financiers.</li>
+          <li>Migration du système d'exploitation des postes d'encaissement vers Linux dans plusieurs pays.</li>
+          <li>Recette, formation des équipes magasins, rédaction des processus et support N2/N3 après la bascule.</li>
+        </ul>
+        <ul lang="en">
+          <li>Strengthened transaction security and integrity, and migrated authentication to the group IAM solution.</li>
+          <li>Made the system compatible with group tools: data analytics and data warehouse, monitoring and finance tools.</li>
+          <li>Migrated the operating system of POS terminals to Linux in several countries.</li>
+          <li>User acceptance testing, store staff training, process documentation and L2/L3 support after cutover.</li>
+        </ul>
+        <div class="tags"><span class="tag"><span lang="fr">Gestion de projet</span><span lang="en">Project management</span></span><span class="tag">IAM</span><span class="tag">Linux</span><span class="tag"><span lang="fr">Intégrations</span><span lang="en">Integrations</span></span><span class="tag">Data</span></div>
+      </article>
+
+    </div>
+
+    <h3 class="group"><span lang="fr">Autres projets</span><span lang="en">Other projects</span></h3>
+    <div class="grid g3">
 
       <div class="card proj">
         <div class="top"><h3><span lang="fr">Portail RH : arrivées et départs</span><span lang="en">HR portal: joiners & leavers</span></h3><span class="badge b-wip"><span lang="fr">En cours</span><span lang="en">In progress</span></span></div>
         <div class="ctx">Prevas · 2026</div>
-        <p lang="fr">Digitalisation des processus d'onboarding, d'offboarding et de mobilité interne avec un portail Google Apps Script : chaque responsable ne voit et ne valide que les tâches qui le concernent.</p>
-        <p lang="en">Digitalizing onboarding, offboarding and internal transfer processes with a Google Apps Script portal: each owner only sees and validates their own tasks.</p>
+        <p lang="fr">Digitalisation de l'onboarding, de l'offboarding et de la mobilité interne avec un portail Google Apps Script : chaque responsable ne voit et ne valide que ses propres tâches.</p>
+        <p lang="en">Digitalizing onboarding, offboarding and internal transfers with a Google Apps Script portal: each owner only sees and validates their own tasks.</p>
         <div class="tags"><span class="tag">Google Apps Script</span><span class="tag">Google Sheets</span></div>
-      </div>
-
-      <div class="card proj">
-        <div class="top"><h3><span lang="fr">Gestion centralisée de l'impression</span><span lang="en">Centralized print management</span></h3><span class="badge b-wip"><span lang="fr">En cours</span><span lang="en">In progress</span></span></div>
-        <div class="ctx"><span lang="fr">Projet personnel</span><span lang="en">Personal project</span> · 2026</div>
-        <p lang="fr">Application auto-hébergée pour déployer et superviser les imprimantes, suivre les impressions, gérer des quotas et l'impression sécurisée, avec authentification Active Directory.</p>
-        <p lang="en">Self-hosted application to deploy and monitor printers, track printing, manage quotas and secure print release, with Active Directory authentication.</p>
-        <div class="tags"><span class="tag">Docker</span><span class="tag">Linux</span><span class="tag">Active Directory</span></div>
       </div>
 
       <div class="card proj">
         <div class="top"><h3><span lang="fr">Migration vers Microsoft 365</span><span lang="en">Microsoft 365 migration</span></h3><span class="badge b-plan"><span lang="fr">En étude</span><span lang="en">Under study</span></span></div>
         <div class="ctx">Prevas · 2026</div>
-        <p lang="fr">Cadrage de la migration de la messagerie et des outils collaboratifs vers Microsoft 365, avec synchronisation AD ↔ Entra ID, MFA et gestion des rôles.</p>
-        <p lang="en">Scoping the migration of email and collaboration tools to Microsoft 365, with AD ↔ Entra ID sync, MFA and role-based access.</p>
+        <p lang="fr">Cadrage de la migration de la messagerie et des outils collaboratifs, avec synchronisation AD ↔ Entra ID, MFA et gestion des rôles.</p>
+        <p lang="en">Scoping the migration of email and collaboration tools, with AD ↔ Entra ID sync, MFA and role-based access.</p>
         <div class="tags"><span class="tag">Microsoft 365</span><span class="tag">Entra Connect</span><span class="tag">MFA</span></div>
-      </div>
-
-      <div class="card proj">
-        <div class="top"><h3><span lang="fr">Solution d'encaissement Maroc & Afrique</span><span lang="en">POS solution, Morocco & Africa</span></h3><span class="badge b-done"><span lang="fr">Réalisé</span><span lang="en">Delivered</span></span></div>
-        <div class="ctx">Decathlon · 2024 – 2026</div>
-        <p lang="fr">Product owner de la solution d'encaissement : cycle de vie, évolutions, intégrations avec les partenaires, gestion des accès, formations et support N2/N3, en coordination entre les magasins et les équipes de développement. J'ai aussi porté le projet de migration de son authentification vers la solution IAM du groupe.</p>
-        <p lang="en">Product owner of the point-of-sale solution: lifecycle, enhancements, partner integrations, access management, training and L2/L3 support, coordinating between stores and development teams. I also led the project to migrate its authentication to the group IAM solution.</p>
-        <div class="tags"><span class="tag">Product ownership</span><span class="tag">IAM</span><span class="tag"><span lang="fr">Intégrations</span><span lang="en">Integrations</span></span></div>
       </div>
 
       <div class="card proj">
         <div class="top"><h3><span lang="fr">Synchronisation AD ↔ Azure AD</span><span lang="en">AD ↔ Azure AD sync</span></h3><span class="badge b-done"><span lang="fr">Réalisé</span><span lang="en">Delivered</span></span></div>
         <div class="ctx">Virgin Megastore · 2022 – 2024</div>
-        <p lang="fr">Participation à la synchronisation entre l'Active Directory local et Azure AD, et au projet de réorganisation des affectations de droits.</p>
-        <p lang="en">Took part in synchronizing on-premises Active Directory with Azure AD, and in the project to reorganize access rights assignments.</p>
-        <div class="tags"><span class="tag">Active Directory</span><span class="tag">Azure AD / Entra ID</span><span class="tag">IAM</span></div>
+        <p lang="fr">Participation à la synchronisation entre l'Active Directory local et Azure AD, et à la réorganisation des affectations de droits.</p>
+        <p lang="en">Took part in syncing on-premises Active Directory with Azure AD and in reorganizing access rights assignments.</p>
+        <div class="tags"><span class="tag">Active Directory</span><span class="tag">Entra ID</span><span class="tag">IAM</span></div>
+      </div>
+
+      <div class="card proj">
+        <div class="top"><h3><span lang="fr">Gestion centralisée de l'impression</span><span lang="en">Centralized print management</span></h3><span class="badge b-wip"><span lang="fr">En cours</span><span lang="en">In progress</span></span></div>
+        <div class="ctx"><span lang="fr">Projet personnel</span><span lang="en">Personal project</span> · 2026</div>
+        <p lang="fr">Application auto-hébergée pour déployer et superviser les imprimantes, gérer les quotas et l'impression sécurisée, avec authentification Active Directory.</p>
+        <p lang="en">Self-hosted application to deploy and monitor printers, manage quotas and secure print release, with Active Directory authentication.</p>
+        <div class="tags"><span class="tag">Docker</span><span class="tag">Linux</span><span class="tag">Active Directory</span></div>
       </div>
 
       <div class="card proj">
@@ -289,13 +422,13 @@
         <ul lang="fr">
           <li>Je pilote la transformation de l'infrastructure, rattaché à la direction générale, du cadrage des projets à leur mise en production.</li>
           <li>J'assure le support N3 et l'exploitation des serveurs virtualisés sous KVM, de l'Active Directory et des bases SQL Server.</li>
-          <li>J'ai mis en place le plan de reprise d'activité, l'ITSM sous GLPI, l'EDR et la supervision.</li>
+          <li>J'ai mis en place le plan de reprise d'activité et la plateforme ITSM sous GLPI, et je conduis le programme sécurité (XDR, Wazuh), la supervision Zabbix et la migration de KVM vers Proxmox.</li>
           <li>Je gère les prestataires et les contrats fournisseurs, et j'encadre l'équipe IT.</li>
         </ul>
         <ul lang="en">
           <li>Lead the infrastructure transformation, reporting to the CEO, from project scoping to production.</li>
           <li>Provide L3 support and run KVM virtualized servers, Active Directory and SQL Server databases.</li>
-          <li>Delivered the disaster recovery plan, GLPI-based ITSM, EDR and monitoring.</li>
+          <li>Delivered the disaster recovery plan and the GLPI ITSM platform; leading the security program (XDR, Wazuh), Zabbix monitoring and the KVM to Proxmox migration.</li>
           <li>Manage vendors and supplier contracts, and supervise the IT team.</li>
         </ul>
       </div>
@@ -304,12 +437,14 @@
         <div class="head"><h3><span lang="fr">Responsable Informatique</span><span lang="en">IT Manager</span></h3><span class="when"><span lang="fr">Janv. 2024 – juin 2026</span><span lang="en">Jan 2024 – Jun 2026</span></span></div>
         <div class="co">Decathlon Maroc · Casablanca</div>
         <ul lang="fr">
-          <li>Référent Maroc et Afrique et product owner de la solution d'encaissement : évolutions, intégrations avec les partenaires du groupe, workflows, reporting et support N2/N3.</li>
+          <li>J'ai mené la segmentation du réseau sous Cisco Meraki : 7 VLAN par type d'équipement sur 5 sites et plus de 600 équipements.</li>
+          <li>Chef de projet Maroc et Afrique de la migration du système d'encaissement, et product owner de la solution : évolutions, intégrations avec les partenaires du groupe, workflows, reporting et support N2/N3.</li>
           <li>J'ai rédigé les processus et coordonné les magasins avec les équipes de développement et les fournisseurs.</li>
           <li>J'ai géré le parc avec Workspace ONE, les accès privilégiés avec CyberArk et des ressources Google Cloud (VM, API).</li>
         </ul>
         <ul lang="en">
-          <li>Morocco & Africa lead and product owner of the point-of-sale solution: enhancements, integrations with group partners, workflows, reporting and L2/L3 support.</li>
+          <li>Led the network segmentation on Cisco Meraki: 7 VLANs by device type across 5 sites and 600+ devices.</li>
+          <li>Morocco & Africa project manager for the point-of-sale system migration, and product owner of the solution: enhancements, integrations with group partners, workflows, reporting and L2/L3 support.</li>
           <li>Wrote the processes and coordinated stores with development teams and suppliers.</li>
           <li>Managed devices with Workspace ONE, privileged access with CyberArk and Google Cloud resources (VMs, APIs).</li>
         </ul>
